@@ -113,6 +113,11 @@ options:
   --raw                 Use raw sockets (bypass urllib)
   --cmd CMD             Execute single command
   --shell               Interactive shell if vulnerable
+  --proxy HOST:PORT     HTTP proxy
+  --base-path PATH      Virtual directory base path (default: /)
+  --winsxs-file FILE    Custom WinSxS candidates file
+  --dry-run             Print requests without sending
+  --nonce HEX           Fixed nonce for reproducibility
 ```
 
 ---
@@ -236,6 +241,7 @@ alert http any any -> any any (msg:"NemesIIS Exploit Attempt"; \
 ```
 IISniper/
 ├── iisniper.py          # Main exploit tool
+├── winsxs.txt           # WinSxS directory candidates
 ├── README.md            # This file
 ├── banner.jpg           # Repository banner
 ├── logo.jpg             # Project logo
