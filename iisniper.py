@@ -556,7 +556,7 @@ def interactive(url, timeout=20, verify=False, depth=14, winsxs=None, token="/(X
     print(c("  │", C.G))
     while True:
         try:
-            cmd = input(c("  ├─ nemesiis> ", C.C)).strip()
+            cmd = input(c("  ├─ iisniper> ", C.C)).strip()
         except (EOFError, KeyboardInterrupt):
             print()
             break
