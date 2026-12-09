@@ -176,7 +176,7 @@ Example:
 ```
 ╭─────────────────────────────────────
 │  VULNERABLE
-│  NEMESIIS-RCE:innserver000000
+│  NEMESIIS-RCE:WEB-SRV-01
 │  winsxs: x86_netfx4-aspnet_webadmin_b03f5f7f11d50…
 ╰─────────────────────────────────────
 ```
