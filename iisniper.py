@@ -583,7 +583,9 @@ def exec_cmd(url, cmd, timeout=20, verify=False, depth=14, winsxs=None, token="/
     # Add X-C header to raw_request
     status1, headers1, body1 = do_req(url, path_s, timeout, verify, extra_headers={"X-C": cmdline})
     
-    if status1 is None or status1 >= 400:
+    # 200 or 500 both mean the page compiled and Shared Sub New ran.
+    # 500 is expected: pathinfo ".." normalization throws AFTER the process starts.
+    if status1 is None or status1 not in (200, 500):
         return status1, None, f"spawn failed: HTTP {status1}"
     
     # Small delay for command to complete
