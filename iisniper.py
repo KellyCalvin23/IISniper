@@ -404,7 +404,7 @@ def check(url, timeout=15, verify=False, depth=14,
     if use_body:
         nonce = rand_marker(8)
         vb = vb_body(nonce)
-        paths = WINSxS if scan else WINSxS[:5]
+        paths = WINSXS_DIRS if scan else WINSXS_DIRS[:5]
         print(c(f"  Target   {url}", C.C))
         print(c(f"  Mode     body (NEMESIIS-RCE:<hostname>)", C.Y))
         print(c(f"  Nonce    {nonce}", C.D))
