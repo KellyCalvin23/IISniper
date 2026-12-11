@@ -11,7 +11,7 @@
   <a href="#features">Features</a> •
   <a href="#installation">Installation</a> •
   <a href="#usage">Usage</a> •
-  <a href="#bulk-scanning">Bulk Scanning</a> •
+  <a href="#bulk-scanning-pipeline">Bulk Scanning</a> •
   <a href="#how-it-works">How It Works</a> •
   <a href="#detection">Detection</a> •
   <a href="#disclaimer">Disclaimer</a>
@@ -94,7 +94,7 @@ python3 iisniper.py -u https://target.com --body --raw --cmd "whoami"
 python3 iisniper.py -u https://target.com --body --raw --shell
 ```
 
-### Bulk Scanning (Pipeline)
+### Bulk Scanning (Pipeline) <a id="bulk-scanning"></a>
 
 IISniper supports mass scanning via stdin (compatible with subfinder + httpx pipelines).
 
